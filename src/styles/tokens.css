@@ -1,0 +1,42 @@
+:root {
+  /* Fluorescent Microscopy Bio-Lab Palette */
+  --bg-abyss: #060f19;
+  --bg-lab: #0b1929;
+  --bg-panel: rgba(11, 24, 39, 0.9);
+  --bg-card: rgba(18, 36, 56, 0.86);
+  --bg-card-hover: rgba(26, 50, 76, 0.95);
+
+  /* Bioluminescent accents */
+  --bio-emerald: #00f5a0;
+  --bio-cyan: #00d9ff;
+  --bio-violet: #a855f7;
+  --bio-coral: #ff4d6d;
+  --bio-gold: #ffd166;
+  --bio-amber: #ff9f1c;
+
+  /* Player identities */
+  --p1-color: #ff5c8a;
+  --p1-glow: rgba(255, 92, 138, 0.52);
+  --p1-soft: rgba(255, 92, 138, 0.14);
+
+  --p2-color: #00f5a0;
+  --p2-glow: rgba(0, 245, 160, 0.52);
+  --p2-soft: rgba(0, 245, 160, 0.14);
+
+  /* Text & borders */
+  --text-main: #eef8ff;
+  --text-sub: #94b4cc;
+  --text-muted: #5d7e99;
+  --border-subtle: rgba(120, 210, 255, 0.16);
+  --border-strong: rgba(120, 210, 255, 0.36);
+
+  /* Typography */
+  --font-display: 'Bahnschrift', 'Impact', 'Arial Black', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-ui: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-panel: 0 14px 36px rgba(0, 6, 14, 0.55);
+}
