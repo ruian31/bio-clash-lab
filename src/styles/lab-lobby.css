@@ -1,0 +1,441 @@
+/* ==================== FLUORESCENT BIO LAB LOBBY ==================== */
+.bio-lobby-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 28px 20px;
+  gap: 16px;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(0, 245, 160, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 86% 18%, rgba(0, 217, 255, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 50% 95%, rgba(168, 85, 247, 0.12) 0%, transparent 48%),
+    linear-gradient(160deg, #06101c 0%, #091829 55%, #050d17 100%);
+}
+
+.bio-lobby-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.bio-brand-block {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.bio-brand-emblem {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(0, 245, 160, 0.24) 0%, rgba(0, 217, 255, 0.24) 100%);
+  border: 1.5px solid rgba(0, 245, 160, 0.65);
+  box-shadow: 0 0 24px rgba(0, 245, 160, 0.28);
+  font-size: 1.55rem;
+}
+
+.bio-brand-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: linear-gradient(95deg, #ffffff 0%, #8affd4 52%, #7be8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.bio-brand-sub {
+  margin: 2px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.lobby-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.lobby-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 10px;
+  background: rgba(14, 30, 48, 0.9);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-sub);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.lobby-tool-btn:hover {
+  border-color: var(--bio-cyan);
+  color: #ffffff;
+}
+
+.lobby-tool-btn.active {
+  background: rgba(0, 245, 160, 0.16);
+  border-color: var(--bio-emerald);
+  color: #b4ffe4;
+}
+
+.lobby-tool-btn.accent {
+  background: rgba(0, 217, 255, 0.14);
+  border-color: rgba(0, 217, 255, 0.52);
+  color: #b3f3ff;
+}
+
+/* ==================== 5-MODE SHOWCASE GRID ==================== */
+.bio-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+.bio-mode-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 186px;
+  padding: 16px 16px 14px;
+  border-radius: 16px;
+  text-align: left;
+  background: linear-gradient(160deg, rgba(16, 35, 56, 0.86) 0%, rgba(8, 19, 32, 0.94) 100%);
+  border: 1.5px solid rgba(120, 210, 255, 0.18);
+  transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bio-mode-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 217, 255, 0.55);
+}
+
+.bio-mode-card.selected {
+  border-color: var(--mode-accent, var(--bio-emerald));
+  background: linear-gradient(
+    160deg,
+    rgba(22, 52, 78, 0.96) 0%,
+    rgba(9, 24, 38, 0.98) 100%
+  );
+  box-shadow: 0 0 28px var(--mode-glow, rgba(0, 245, 160, 0.3));
+}
+
+.bio-mode-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bio-mode-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.bio-mode-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.bio-mode-card.selected .bio-mode-tag {
+  background: rgba(0, 245, 160, 0.18);
+  color: #a6ffe0;
+}
+
+.bio-mode-name {
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.bio-mode-desc {
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.bio-mode-meta {
+  width: 100%;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--bio-cyan);
+}
+
+/* ==================== CONFIG CONSOLE ==================== */
+.bio-config-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.35fr;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+.bio-config-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(9, 22, 36, 0.84);
+  border: 1.5px solid var(--border-subtle);
+  overflow-y: auto;
+}
+
+.bio-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #e6f7ff;
+  letter-spacing: 0.02em;
+}
+
+.bio-field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bio-field-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-sub);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bio-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.bio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  background: rgba(18, 38, 60, 0.85);
+  border: 1.5px solid rgba(120, 210, 255, 0.2);
+  color: var(--text-sub);
+  transition: all 0.14s;
+}
+
+.bio-pill:hover {
+  border-color: var(--bio-cyan);
+  color: #ffffff;
+}
+
+.bio-pill.active {
+  background: rgba(0, 245, 160, 0.18);
+  border-color: var(--bio-emerald);
+  color: #c2ffea;
+  box-shadow: 0 0 16px rgba(0, 245, 160, 0.2);
+}
+
+.bio-pill.active-cyan {
+  background: rgba(0, 217, 255, 0.18);
+  border-color: var(--bio-cyan);
+  color: #ccf7ff;
+  box-shadow: 0 0 16px rgba(0, 217, 255, 0.22);
+}
+
+.bio-topic-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 9px;
+}
+
+.bio-topic-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  text-align: left;
+  background: rgba(16, 35, 56, 0.82);
+  border: 1.5px solid rgba(120, 210, 255, 0.18);
+  transition: all 0.14s;
+}
+
+.bio-topic-btn:hover {
+  border-color: var(--bio-cyan);
+}
+
+.bio-topic-btn.active {
+  background: rgba(0, 217, 255, 0.16);
+  border-color: var(--bio-cyan);
+  box-shadow: 0 0 18px rgba(0, 217, 255, 0.22);
+}
+
+/* ==================== LAUNCH BAR ==================== */
+.bio-launch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 22px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(13, 33, 52, 0.94) 0%, rgba(8, 22, 36, 0.96) 100%);
+  border: 1.5px solid rgba(0, 245, 160, 0.35);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  flex-shrink: 0;
+}
+
+.bio-launch-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bio-launch-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 36px;
+  border-radius: 14px;
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #04131b;
+  background: linear-gradient(120deg, #00f5a0 0%, #00d9ff 100%);
+  box-shadow: 0 10px 30px rgba(0, 245, 160, 0.42);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.12s, filter 0.15s;
+}
+
+.bio-launch-cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.bio-launch-cta:active {
+  transform: scale(0.97);
+}
+
+/* ==================== CUSTOM QUESTION STUDIO MODAL ==================== */
+.bio-studio-card {
+  width: min(980px, 95vw);
+  height: min(86vh, 720px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 26px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #0f2338 0%, #081320 100%);
+  border: 1.5px solid rgba(0, 217, 255, 0.38);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+}
+
+.bio-studio-body {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+.bio-studio-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.bio-studio-textarea {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(5, 13, 22, 0.92);
+  border: 1.5px solid var(--border-subtle);
+  color: #eaf7ff;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  outline: none;
+}
+
+.bio-studio-textarea:focus {
+  border-color: var(--bio-cyan);
+}
+
+.bio-q-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.bio-q-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(14, 31, 49, 0.85);
+  border: 1px solid rgba(120, 210, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (max-width: 1180px) {
+  .bio-mode-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bio-config-grid {
+    grid-template-columns: 1fr;
+  }
+}
