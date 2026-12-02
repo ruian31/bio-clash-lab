@@ -41,6 +41,24 @@ export function AnatomySvg({
     onPick(id);
   };
 
+  const renderBadge = (x: number, y: number, num: string, ringColor: string) =>
+    showNumbers ? (
+      <g pointerEvents="none">
+        <circle cx={x} cy={y} r="11" fill="rgba(5, 14, 24, 0.92)" stroke={ringColor} strokeWidth="2" />
+        <text
+          x={x}
+          y={y + 4}
+          fill="#ffffff"
+          fontSize="12"
+          fontWeight="900"
+          fontFamily="var(--font-mono)"
+          textAnchor="middle"
+        >
+          {num}
+        </text>
+      </g>
+    ) : null;
+
   if (diagramId === 'plant-cell') {
     return (
       <svg viewBox="0 0 400 380" style={{ width: '100%', height: '100%', maxWidth: 460 }}>
@@ -65,7 +83,7 @@ export function AnatomySvg({
             strokeWidth="12"
             strokeLinejoin="round"
           />
-          {showNumbers && <text x="200" y="31" fill="#04151e" fontSize="13" fontWeight="900" textAnchor="middle">1</text>}
+          {renderBadge(200, 24, '1', '#00f5a0')}
         </g>
 
         {/* 2. Cell Membrane (inner luminous cyan boundary) */}
@@ -77,7 +95,7 @@ export function AnatomySvg({
             strokeWidth="5.5"
             strokeLinejoin="round"
           />
-          {showNumbers && <text x="58" y="194" fill="#00d9ff" fontSize="13" fontWeight="900">2</text>}
+          {renderBadge(54, 190, '2', '#00d9ff')}
         </g>
 
         {/* 6. Large Central Vacuole (translucent sky-blue sac) */}
@@ -89,7 +107,7 @@ export function AnatomySvg({
             strokeWidth="3.5"
           />
           <ellipse cx="102" cy="242" rx="18" ry="34" fill="rgba(186, 230, 253, 0.18)" />
-          {showNumbers && <text x="112" y="264" fill="#e0f7ff" fontSize="14" fontWeight="900" textAnchor="middle">6</text>}
+          {renderBadge(112, 260, '6', '#38bdf8')}
         </g>
 
         {/* 4. Chloroplasts (2 green oval organelles with grana stacks) */}
@@ -106,7 +124,7 @@ export function AnatomySvg({
             <rect x="-2" y="-9" width="9" height="18" rx="2" fill="#86efac" opacity="0.8" />
             <rect x="12" y="-7" width="9" height="14" rx="2" fill="#86efac" opacity="0.7" />
           </g>
-          {showNumbers && <text x="122" y="108" fill="#062111" fontSize="14" fontWeight="900" textAnchor="middle">4</text>}
+          {renderBadge(122, 102, '4', '#4ade80')}
         </g>
 
         {/* 3. Nucleus (central violet sphere + nucleolus) */}
@@ -114,7 +132,7 @@ export function AnatomySvg({
           <circle cx="195" cy="182" r="48" fill="url(#nucGrad)" stroke="#d8b4fe" strokeWidth="3.5" />
           <circle cx="195" cy="182" r="18" fill="#f3e8ff" opacity="0.88" />
           <circle cx="195" cy="182" r="40" fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth="2" strokeDasharray="6 5" />
-          {showNumbers && <text x="195" y="187" fill="#3b0764" fontSize="14" fontWeight="900" textAnchor="middle">3</text>}
+          {renderBadge(195, 182, '3', '#d8b4fe')}
         </g>
 
         {/* 5. Mitochondria (orange-gold bean with cristae zig-zag) */}
@@ -139,7 +157,7 @@ export function AnatomySvg({
               strokeLinecap="round"
             />
           </g>
-          {showNumbers && <text x="298" y="142" fill="#2e1800" fontSize="14" fontWeight="900" textAnchor="middle">5</text>}
+          {renderBadge(298, 136, '5', '#ffb703')}
         </g>
 
         {/* 7. Golgi Apparatus (stacked curved teal cisternae) */}
@@ -151,7 +169,7 @@ export function AnatomySvg({
             <circle cx="-54" cy="-6" r="6" fill="#99f6e4" />
             <circle cx="52" cy="6" r="6" fill="#99f6e4" />
           </g>
-          {showNumbers && <text x="254" y="280" fill="#042f2e" fontSize="13" fontWeight="900" textAnchor="middle">7</text>}
+          {renderBadge(254, 274, '7', '#2dd4bf')}
         </g>
       </svg>
     );
@@ -176,7 +194,7 @@ export function AnatomySvg({
         <g style={glowStyle('cell-membrane', '#00d9ff')} onPointerDown={handleTap('cell-membrane')}>
           <ellipse cx="200" cy="190" rx="174" ry="158" fill="url(#aniCyto)" stroke="#00d9ff" strokeWidth="8" />
           <ellipse cx="200" cy="190" rx="164" ry="148" fill="none" stroke="rgba(0, 217, 255, 0.3)" strokeWidth="2" />
-          {showNumbers && <text x="200" y="42" fill="#00d9ff" fontSize="13" fontWeight="900" textAnchor="middle">1</text>}
+          {renderBadge(200, 34, '1', '#00d9ff')}
         </g>
 
         {/* 4. Endoplasmic Reticulum (folded ribbon wrapping left of nucleus) */}
@@ -197,14 +215,14 @@ export function AnatomySvg({
             strokeLinecap="round"
             strokeDasharray="4 6"
           />
-          {showNumbers && <text x="108" y="184" fill="#081a33" fontSize="13" fontWeight="900" textAnchor="middle">4</text>}
+          {renderBadge(108, 180, '4', '#60a5fa')}
         </g>
 
         {/* 2. Nucleus */}
         <g style={glowStyle('nucleus', '#c084fc')} onPointerDown={handleTap('nucleus')}>
           <circle cx="198" cy="182" r="52" fill="url(#aniNuc)" stroke="#e9d5ff" strokeWidth="3.5" />
           <circle cx="198" cy="182" r="19" fill="#faf5ff" opacity="0.9" />
-          {showNumbers && <text x="198" y="187" fill="#3b0764" fontSize="14" fontWeight="900" textAnchor="middle">2</text>}
+          {renderBadge(198, 182, '2', '#e9d5ff')}
         </g>
 
         {/* 7. Centrosome (pair of perpendicular golden barrels) */}
@@ -214,7 +232,7 @@ export function AnatomySvg({
             <rect x="-18" y="-7" width="24" height="11" rx="4" fill="#ffd166" stroke="#fff3c4" strokeWidth="1.5" />
             <rect x="2" y="-18" width="11" height="24" rx="4" fill="#ffb703" stroke="#fff3c4" strokeWidth="1.5" />
           </g>
-          {showNumbers && <text x="248" y="128" fill="#ffd166" fontSize="13" fontWeight="900" textAnchor="middle">7</text>}
+          {renderBadge(248, 122, '7', '#ffd166')}
         </g>
 
         {/* 3. Mitochondria */}
@@ -227,7 +245,7 @@ export function AnatomySvg({
             <ellipse cx="0" cy="0" rx="34" ry="18" fill="rgba(255, 159, 28, 0.28)" stroke="#ffb703" strokeWidth="3" />
             <path d="M-22,0 Q-14,-10 -6,0 T10,0 T24,0" fill="none" stroke="#fde68a" strokeWidth="2.5" strokeLinecap="round" />
           </g>
-          {showNumbers && <text x="306" y="158" fill="#2e1800" fontSize="14" fontWeight="900" textAnchor="middle">3</text>}
+          {renderBadge(306, 152, '3', '#ffb703')}
         </g>
 
         {/* 5. Golgi Apparatus */}
@@ -239,7 +257,7 @@ export function AnatomySvg({
             <circle cx="-54" cy="-4" r="6" fill="#99f6e4" />
             <circle cx="52" cy="8" r="6" fill="#99f6e4" />
           </g>
-          {showNumbers && <text x="262" y="278" fill="#042f2e" fontSize="13" fontWeight="900" textAnchor="middle">5</text>}
+          {renderBadge(262, 272, '5', '#2dd4bf')}
         </g>
 
         {/* 6. Lysosomes (coral-crimson enzyme spheres) */}
@@ -249,7 +267,7 @@ export function AnatomySvg({
           <circle cx="113" cy="266" r="5" fill="#fecdd3" />
           <circle cx="104" cy="274" r="3.5" fill="#ffe4e6" />
           <circle cx="154" cy="296" r="18" fill="rgba(244, 63, 94, 0.32)" stroke="#fb7185" strokeWidth="3" />
-          {showNumbers && <text x="106" y="269" fill="#fff" fontSize="13" fontWeight="900" textAnchor="middle">6</text>}
+          {renderBadge(106, 264, '6', '#fb7185')}
         </g>
       </svg>
     );
@@ -275,7 +293,7 @@ export function AnatomySvg({
           strokeWidth="3.5"
         />
         <path d="M126,56 L126,104 M118,92 L126,106 L134,92" fill="none" stroke="#bae6fd" strokeWidth="2.5" strokeLinecap="round" />
-        {showNumbers && <text x="126" y="82" fill="#fff" fontSize="13" fontWeight="900" textAnchor="middle">7</text>}
+        {renderBadge(126, 76, '7', '#38bdf8')}
       </g>
 
       {/* 5. Aorta (sweeping crimson arch top-center from Left Ventricle) */}
@@ -289,7 +307,7 @@ export function AnatomySvg({
         />
         {/* 3 upper arch branches */}
         <path d="M210,36 L206,16 M232,34 L232,14 M254,38 L260,18" stroke="#ff4d6d" strokeWidth="6" strokeLinecap="round" />
-        {showNumbers && <text x="234" y="56" fill="#fff" fontSize="13" fontWeight="900" textAnchor="middle">5</text>}
+        {renderBadge(234, 52, '5', '#ff4d6d')}
       </g>
 
       {/* 6. Pulmonary Artery (blue T-branch crossing over from Right Ventricle) */}
@@ -301,7 +319,7 @@ export function AnatomySvg({
           strokeWidth="3.5"
           strokeLinejoin="round"
         />
-        {showNumbers && <text x="192" y="114" fill="#fff" fontSize="13" fontWeight="900" textAnchor="middle">6</text>}
+        {renderBadge(192, 110, '6', '#60a5fa')}
       </g>
 
       {/* 4. Right Atrium (viewer's top-left blue chamber) */}
@@ -313,7 +331,7 @@ export function AnatomySvg({
           strokeWidth="3.5"
           strokeLinejoin="round"
         />
-        {showNumbers && <text x="138" y="175" fill="#e0faff" fontSize="14" fontWeight="900" textAnchor="middle">4</text>}
+        {renderBadge(138, 170, '4', '#00d9ff')}
       </g>
 
       {/* 3. Right Ventricle (viewer's bottom-left blue chamber) */}
@@ -325,7 +343,7 @@ export function AnatomySvg({
           strokeWidth="4"
           strokeLinejoin="round"
         />
-        {showNumbers && <text x="154" y="272" fill="#e0faff" fontSize="14" fontWeight="900" textAnchor="middle">3</text>}
+        {renderBadge(154, 268, '3', '#38bdf8')}
       </g>
 
       {/* 2. Left Atrium (viewer's top-right coral chamber) */}
@@ -337,7 +355,7 @@ export function AnatomySvg({
           strokeWidth="3.5"
           strokeLinejoin="round"
         />
-        {showNumbers && <text x="262" y="175" fill="#fff0f3" fontSize="14" fontWeight="900" textAnchor="middle">2</text>}
+        {renderBadge(262, 170, '2', '#fb7185')}
       </g>
 
       {/* 1. Left Ventricle (viewer's bottom-right crimson chamber with THICKEST wall!) */}
@@ -349,7 +367,7 @@ export function AnatomySvg({
           strokeWidth="9.5"
           strokeLinejoin="round"
         />
-        {showNumbers && <text x="252" y="274" fill="#fff0f3" fontSize="14" fontWeight="900" textAnchor="middle">1</text>}
+        {renderBadge(252, 270, '1', '#ff4d6d')}
       </g>
 
       {/* Central Ventricular Septum label hint */}
