@@ -1,0 +1,88 @@
+import type { ChainTopic } from '../types/bio';
+
+export const CHAIN_TOPICS: ChainTopic[] = [
+  {
+    id: 'junior-food-chain',
+    title: '草原生态食物链（能量流动方向）',
+    stage: 'junior',
+    category: '生态系统',
+    summary: '食物链必须从生产者开始，箭头由被捕食者指向捕食者（表示物质和能量流动方向），不含分解者。',
+    steps: [
+      { id: 'f1', label: '绿色牧草', detail: '生产者（固定太阳能）' },
+      { id: 'f2', label: '蝗虫', detail: '初级消费者（植食）' },
+      { id: 'f3', label: '青蛙', detail: '次级消费者' },
+      { id: 'f4', label: '毒蛇', detail: '三级消费者' },
+      { id: 'f5', label: '草原鹰', detail: '最高级消费者' },
+    ],
+  },
+  {
+    id: 'junior-body-circulation',
+    title: '人体体循环完整血液路径',
+    stage: 'junior',
+    category: '血液循环',
+    summary: '体循环：左心室出发 → 主动脉 → 全身毛细血管网（动脉血变静脉血）→ 上下腔静脉 → 回到右心房。',
+    steps: [
+      { id: 'bc1', label: '左心室', detail: '体循环起点（动脉血）' },
+      { id: 'bc2', label: '主动脉', detail: '输送动脉血向全身' },
+      { id: 'bc3', label: '全身毛细血管网', detail: '物质交换：动→静' },
+      { id: 'bc4', label: '上下腔静脉', detail: '汇集静脉血回心' },
+      { id: 'bc5', label: '右心房', detail: '体循环终点' },
+    ],
+  },
+  {
+    id: 'junior-microscope',
+    title: '光学显微镜标准操作流程',
+    stage: 'junior',
+    category: '实验操作',
+    summary: '规范步骤：取镜安放 → 低倍对光 → 放片压稳 → 眼看物镜降镜筒 → 眼看目镜升镜筒找像。',
+    steps: [
+      { id: 'm1', label: '取镜并安放实验台', detail: '右手握镜臂、左手托镜座' },
+      { id: 'm2', label: '低倍镜对光调亮视野', detail: '看到明亮圆形视野' },
+      { id: 'm3', label: '放置玻片标本并压稳', detail: '标本正对通光孔中心' },
+      { id: 'm4', label: '眼看物镜缓缓降镜筒', detail: '防止压碎玻片标本' },
+      { id: 'm5', label: '眼看目镜升镜筒调清晰', detail: '先粗后细准焦螺旋' },
+    ],
+  },
+  {
+    id: 'senior-secretory-protein',
+    title: '分泌蛋白合成与运输路径',
+    stage: 'senior',
+    category: '细胞器协作',
+    summary: '同位素标记法经典考点：核糖体 → 内质网 → 囊泡 → 高尔基体 → 囊泡 → 细胞膜（胞吐，线粒体供能）。',
+    steps: [
+      { id: 'sp1', label: '核糖体合成肽链', detail: '氨基酸脱水缩合' },
+      { id: 'sp2', label: '粗面内质网初加工', detail: '折叠形成一定空间结构' },
+      { id: 'sp3', label: '囊泡运往高尔基体', detail: '内质网“出芽”形成囊泡' },
+      { id: 'sp4', label: '高尔基体再加工包装', detail: '修饰、分类与包装' },
+      { id: 'sp5', label: '囊泡融合细胞膜胞吐', detail: '分泌至细胞外（耗能）' },
+    ],
+  },
+  {
+    id: 'senior-mitosis',
+    title: '细胞有丝分裂周期完整顺序',
+    stage: 'senior',
+    category: '细胞增殖',
+    summary: '经典口诀：间期复制、前期膜仁消失现两体、中期形定数晰赤道齐、后期点裂数增均两极、末期两消两现重开始。',
+    steps: [
+      { id: 'mi1', label: '分裂间期', detail: 'DNA 复制与蛋白质合成' },
+      { id: 'mi2', label: '分裂前期', detail: '核膜核仁解体，染色体出现' },
+      { id: 'mi3', label: '分裂中期', detail: '染色体着丝粒整齐排赤道板' },
+      { id: 'mi4', label: '分裂后期', detail: '着丝粒分裂，染色体加倍移向两极' },
+      { id: 'mi5', label: '分裂末期', detail: '核膜重建，细胞一分为二' },
+    ],
+  },
+  {
+    id: 'senior-central-dogma',
+    title: '真核细胞基因表达（中心法则主线）',
+    stage: 'senior',
+    category: '分子遗传',
+    summary: '真核细胞先在细胞核内以 DNA 一条链为模板转录出 mRNA，经核孔到细胞质核糖体上翻译成蛋白质。',
+    steps: [
+      { id: 'cd1', label: '细胞核内 DNA 解旋', detail: 'RNA 聚合酶结合启动子' },
+      { id: 'cd2', label: '转录合成 mRNA', detail: '按 A-U、T-A、G-C 配对' },
+      { id: 'cd3', label: 'mRNA 经核孔入细胞质', detail: '加工成熟后离开细胞核' },
+      { id: 'cd4', label: '核糖体读取密码子翻译', detail: 'tRNA 携带氨基酸配对' },
+      { id: 'cd5', label: '肽链折叠形成蛋白质', detail: '体现生物体性状' },
+    ],
+  },
+];
